@@ -194,46 +194,11 @@ for ($i = 0; $i < 6; $i++) {
 </head>
 
 <body>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <h2>Office Supplies<br>Inventory System</h2>
-
-        <a href="dashboard.php" class="active">
-            Dashboard
-        </a>
-
-        <a href="modules/categories/index.php">
-            Categories
-        </a>
-
-        <a href="modules/supplies/index.php">
-            Supplies
-        </a>
-
-        <a href="modules/inventory/history.php">
-            Inventory History
-        </a>
-
-        <a href="modules/staff/index.php">
-            Staff
-        </a>
-
-        <a href="modules/reports/index.php">
-            Reports
-        </a>
-
-        <div class="logout">
-
-            <a href="logout.php">
-                Logout
-            </a>
-
-        </div>
-
-    </aside>
-
+<?php
+$basePath = "";
+$activePage = "dashboard";
+require_once "includes/sidebar.php";
+?>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">

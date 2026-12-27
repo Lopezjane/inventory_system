@@ -72,112 +72,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <title>Admin Login | Office Supplies Inventory</title>
 
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .login-container {
-            width: 100%;
-            max-width: 400px;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
-        }
-
-        h2 {
-            text-align: center;
-            color: #1e3a5f;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 7px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #1e3a5f;
-        }
-
-        .password-wrapper {
-            display: flex;
-            gap: 5px;
-        }
-
-        .password-wrapper input {
-            flex: 1;
-        }
-
-        .toggle-btn {
-            padding: 8px 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            background-color: #eee;
-            cursor: pointer;
-        }
-
-        .login-btn {
-            width: 100%;
-            padding: 12px;
-            background-color: #1e3a5f;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .login-btn:hover {
-            background-color: #152c49;
-        }
-
-        .error-message {
-            background-color: #f8d7da;
-            color: #721c24;
-            padding: 12px;
-            border-radius: 5px;
-            margin-bottom: 18px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
 
-<body>
+<body class="login-page">
 
     <div class="login-container">
 

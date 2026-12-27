@@ -928,3 +928,514 @@ summary {
         overflow-x: auto;
     }
 }
+
+/* =========================================
+   STAFF MANAGEMENT PAGE
+========================================= */
+
+.staff-page {
+    padding: 30px;
+}
+
+.staff-page .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.staff-page .topbar h1 {
+    margin: 0;
+    color: #1e3a5f;
+    font-size: 27px;
+}
+
+.staff-page .content {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.staff-page .panel {
+    padding: 25px;
+}
+
+.staff-page .panel h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.staff-page input[type="text"] {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.staff-page input[type="text"]:focus {
+    outline: none;
+    border-color: #1e3a5f;
+}
+
+.staff-page button {
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 11px 17px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.staff-page .primary,
+.staff-page .search-btn {
+    background: #1e3a5f;
+    color: white;
+}
+
+.staff-page .primary:hover,
+.staff-page .search-btn:hover {
+    background: #34577e;
+}
+
+.staff-page .search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.staff-page .search-form input {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.staff-page .clear-btn {
+    background: #e5e7eb;
+    color: #333;
+    text-decoration: none;
+    padding: 11px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.staff-page .table-container {
+    overflow-x: auto;
+}
+
+.staff-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.staff-page th {
+    background: #1e3a5f;
+    color: white;
+    text-align: left;
+    padding: 13px;
+    white-space: nowrap;
+}
+
+.staff-page td {
+    padding: 13px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.staff-page tr:hover td {
+    background: #f8fafc;
+}
+
+.staff-page .status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.staff-page .status.active {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.staff-page .status.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.staff-page .actions {
+    white-space: nowrap;
+}
+
+.staff-page .edit {
+    color: #2563eb;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.staff-page .delete {
+    color: #dc2626;
+    text-decoration: none;
+}
+
+.staff-page .edit:hover,
+.staff-page .delete:hover {
+    text-decoration: underline;
+}
+
+.staff-page .alert {
+    padding: 13px 16px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.staff-page .alert.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.staff-page .alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.staff-page .empty {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+@media (max-width: 1000px) {
+    .staff-page .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .staff-page .search-form {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   EDIT STAFF PAGE
+========================================= */
+
+.edit-staff-page {
+    padding: 30px;
+}
+
+.edit-staff-page .topbar {
+    margin-bottom: 25px;
+}
+
+.edit-staff-page .topbar h1 {
+    margin: 0;
+    color: #1e3a5f;
+    font-size: 27px;
+}
+
+.edit-staff-page .panel {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    max-width: 650px;
+}
+
+.edit-staff-page .panel h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #1e3a5f;
+    font-size: 20px;
+}
+
+.edit-staff-page label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.edit-staff-page input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.edit-staff-page input[type="text"]:focus {
+    outline: none;
+    border-color: #1e3a5f;
+}
+
+.edit-staff-page .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.edit-staff-page .checkbox-group label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.edit-staff-page .buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.edit-staff-page button {
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-staff-page button:hover {
+    background: #34577e;
+}
+
+.edit-staff-page .cancel {
+    background: #e5e7eb;
+    color: #333;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.edit-staff-page .cancel:hover {
+    background: #d1d5db;
+}
+
+.edit-staff-page .alert {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 13px 16px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .edit-staff-page {
+        padding: 20px;
+    }
+
+    .edit-staff-page .panel {
+        padding: 20px;
+    }
+
+    .edit-staff-page .buttons {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+body.login-page {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #1e3a5f;
+    margin-bottom: 10px;
+}
+
+.login-container .subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.login-container label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #1e3a5f;
+}
+
+.login-container .password-wrapper {
+    display: flex;
+    gap: 5px;
+}
+
+.login-container .password-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+.login-container .toggle-btn {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #eee;
+    cursor: pointer;
+}
+
+.login-container .login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-container .login-btn:hover {
+    background-color: #152c49;
+}
+
+.login-container .error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   SHARED SIDEBAR NAVIGATION
+========================================= */
+
+.app-sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 30px 17px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.app-sidebar .sidebar-brand {
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.5;
+    padding: 0 12px;
+    margin-bottom: 40px;
+}
+
+.app-sidebar .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.app-sidebar .sidebar-nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 16px 18px;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.app-sidebar .sidebar-nav a:hover {
+    background-color: #2d4d72;
+}
+
+.app-sidebar .sidebar-nav a.active {
+    background-color: #365a80;
+}
+
+.app-sidebar .sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-sidebar .logout-link {
+    display: block;
+    background-color: #963333;
+    color: white;
+    text-decoration: none;
+    padding: 15px 18px;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.app-sidebar .logout-link:hover {
+    background-color: #7f2929;
+}
+
+@media (max-width: 650px) {
+    .app-sidebar {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        position: relative;
+        padding: 20px;
+    }
+
+    .app-sidebar .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .app-sidebar .sidebar-nav {
+        gap: 5px;
+    }
+
+    .app-sidebar .sidebar-footer {
+        margin-top: 20px;
+    }
+}

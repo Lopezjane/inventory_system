@@ -841,20 +841,11 @@ $supplies = $stmt->fetchAll();
 
 <body>
 
-<aside class="sidebar">
-    <h2>Office Supplies<br>Inventory System</h2>
-
-    <a href="../../dashboard.php">Dashboard</a>
-    <a href="../categories/index.php">Categories</a>
-    <a href="index.php" class="active">Supplies</a>
-    <a href="../inventory/history.php">Inventory History</a>
-    <a href="../staff/index.php">Staff</a>
-    <a href="../reports/index.php">Reports</a>
-
-    <div class="logout">
-        <a href="../../logout.php">Logout</a>
-    </div>
-</aside>
+<?php
+$basePath = "../../";
+$activePage = "supplies";
+require_once "../../includes/sidebar.php";
+?>
 
 <main class="main-content supplies-page">
 

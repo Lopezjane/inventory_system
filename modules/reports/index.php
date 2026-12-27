@@ -260,19 +260,11 @@ if ($error === '') {
 
 <body>
 
-<aside class="sidebar">
-
-    <h2>Office Supplies<br>Inventory System</h2>
-
-    <a href="../../dashboard.php">Dashboard</a>
-    <a href="../categories/index.php">Categories</a>
-    <a href="../supplies/index.php">Supplies</a>
-    <a href="../inventory/history.php">Inventory History</a>
-    <a href="../staff/index.php">Staff</a>
-    <a href="index.php" class="active">Reports</a>
-    <a href="../../logout.php">Logout</a>
-
-</aside>
+<?php
+$basePath = "../../";
+$activePage = "reports";
+require_once "../../includes/sidebar.php";
+?>
 
 <main class="main-content reports-page">
 
