@@ -1,0 +1,930 @@
+
+/* =========================================
+   OFFICE SUPPLIES INVENTORY MANAGEMENT SYSTEM
+   SHARED STYLESHEET
+========================================= */
+
+/* GLOBAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 15px;
+    overflow-y: auto;
+    z-index: 1000;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 19px;
+    margin-bottom: 35px;
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #34577e;
+}
+
+/* LOGOUT */
+.logout {
+    margin-top: 30px;
+    border-top: 1px solid #45617f;
+    padding-top: 20px;
+}
+
+.logout a {
+    background-color: #8b3030;
+}
+
+.logout a:hover {
+    background-color: #a83b3b;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #1e3a5f;
+}
+
+.admin-info {
+    color: #555;
+    font-size: 14px;
+}
+
+/* PAGE HEADER */
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    color: #1e3a5f;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* WELCOME MESSAGE */
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* DASHBOARD CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid #1e3a5f;
+    height: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card h3 {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1e3a5f;
+}
+
+.card.low {
+    border-left-color: #e6a23c;
+}
+
+.card.out {
+    border-left-color: #dc3545;
+}
+
+.card.staff {
+    border-left-color: #198754;
+}
+
+/* CLICKABLE CARDS */
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-link:hover .card {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    cursor: pointer;
+}
+
+/* GENERAL SECTIONS AND PANELS */
+.section,
+.panel {
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.section h2,
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #1e3a5f;
+}
+
+/* TABLES */
+.table-wrapper,
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f4f6f9;
+    color: #555;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.type {
+    font-weight: bold;
+}
+
+.stock-in {
+    color: #198754;
+}
+
+.stock-out {
+    color: #dc3545;
+}
+
+.empty,
+.empty-message {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+}
+
+/* CHART */
+.chart-section {
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.chart-section h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #1e3a5f;
+}
+
+.chart-description {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+/* FORMS */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* BUTTONS */
+button,
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #1e3a5f;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #294d78;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-reset {
+    background: #e8eef5;
+    color: #1e3a5f;
+}
+
+/* STATUS LABELS */
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.posted,
+.available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.void {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.low-stock {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* ALERTS */
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 13px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 13px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* REPORTS */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 5px solid #1e3a5f;
+}
+
+.summary-card p {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    color: #1e3a5f;
+    font-size: 24px;
+}
+
+.report-period,
+.record-count {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.export-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    align-items: end;
+}
+
+.export-note {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+/* INVENTORY HISTORY */
+.type-label {
+    font-weight: bold;
+    color: #1e3a5f;
+}
+
+details {
+    min-width: 100px;
+}
+
+summary {
+    color: #1e3a5f;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.detail-table {
+    min-width: 400px;
+    margin-top: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.detail-table th,
+.detail-table td {
+    padding: 9px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        position: relative;
+        overflow-y: visible;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .cards,
+    .summary-grid,
+    .filter-grid,
+    .export-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section {
+        overflow-x: auto;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+
+/* PRINT */
+@media print {
+    .sidebar,
+    .filter-panel,
+    .export-panel {
+        display: none !important;
+    }
+
+    body {
+        display: block;
+        background: white;
+    }
+
+    .main-content {
+        padding: 0;
+        margin: 0;
+    }
+
+    .panel,
+    .summary-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    th,
+    td {
+        font-size: 10px;
+        padding: 7px;
+    }
+}
+
+/* INVENTORY HISTORY PAGE */
+.table-container table {
+    min-width: 750px;
+}
+
+.filter-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+}
+
+@media (max-width: 1100px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   REPORTS PAGE
+========================================= */
+
+.reports-page .filter-grid {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.reports-page .export-grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    align-items: end;
+}
+
+.reports-page .table-wrapper table {
+    min-width: 600px;
+}
+
+.reports-page .summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.reports-page .panel {
+    padding: 22px;
+}
+
+@media (max-width: 1000px) {
+    .reports-page .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .reports-page .summary-grid,
+    .reports-page .filter-grid,
+    .reports-page .export-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   SUPPLIES MANAGEMENT PAGE
+========================================= */
+
+.supplies-page {
+    padding: 30px;
+}
+
+.supplies-page .top-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.supplies-page .form-panel {
+    display: none;
+}
+
+.supplies-page .form-panel.show {
+    display: block;
+}
+
+.supplies-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+}
+
+.supplies-page .item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(120px, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 12px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.supplies-page .item-row .form-group {
+    margin-bottom: 0;
+}
+
+.supplies-page .add-row-button {
+    background: #e0edff;
+    color: #1e3a5f;
+    margin-top: 5px;
+}
+
+.supplies-page .remove-row-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.supplies-page .remove-row-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.supplies-page .list-header {
+    margin-bottom: 18px;
+}
+
+.supplies-page .search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.supplies-page .search-form input {
+    margin: 0;
+    min-width: 0;
+}
+
+.supplies-page .search-form button {
+    white-space: nowrap;
+}
+
+.supplies-page .table-container {
+    overflow-x: auto;
+}
+
+.supplies-page table {
+    min-width: 950px;
+}
+
+.supplies-page .actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.supplies-page .actions form {
+    margin: 0;
+}
+
+.supplies-page .actions button {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+.supplies-page .required {
+    color: #dc3545;
+}
+
+@media (max-width: 1100px) {
+    .supplies-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .supplies-page .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .supplies-page .top-actions {
+        width: 100%;
+    }
+
+    .supplies-page .top-actions button {
+        flex: 1 1 45%;
+    }
+
+    .supplies-page .search-form {
+        width: 100%;
+    }
+
+    .supplies-page .item-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   SUPPLIES MANAGEMENT BUTTON STYLES
+========================================= */
+
+.supplies-page button,
+.supplies-page .button {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+}
+
+/* Register and Search */
+.supplies-page .primary,
+.supplies-page .add-button {
+    background: #1e3a5f;
+    color: white;
+}
+
+.supplies-page .primary:hover,
+.supplies-page .add-button:hover {
+    background: #34577e;
+}
+
+/* Opening Stock */
+.supplies-page .opening-button {
+    background: #0d6efd;
+    color: white;
+}
+
+.supplies-page .opening-button:hover {
+    background: #0b5ed7;
+}
+
+/* Stock In */
+.supplies-page .stock-in-button {
+    background: #198754;
+    color: white;
+}
+
+.supplies-page .stock-in-button:hover {
+    background: #157347;
+}
+
+/* Stock Out */
+.supplies-page .stock-out-button {
+    background: #d97706;
+    color: white;
+}
+
+.supplies-page .stock-out-button:hover {
+    background: #b96305;
+}
+
+/* Edit and Delete */
+.supplies-page .edit {
+    background: #e6a23c;
+    color: white;
+}
+
+.supplies-page .delete {
+    background: #dc3545;
+    color: white;
+}
+
+/* Cancel */
+.supplies-page .cancel {
+    background: #6c757d;
+    color: white;
+}
+
+/* =========================================
+   CATEGORIES MANAGEMENT PAGE
+========================================= */
+
+.categories-page {
+    padding: 30px;
+}
+
+.categories-page .topbar {
+    margin-bottom: 25px;
+}
+
+.categories-page .content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.categories-page .panel h2 {
+    margin-bottom: 20px;
+}
+
+.categories-page input,
+.categories-page textarea {
+    margin-bottom: 17px;
+}
+
+.categories-page textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.categories-page button,
+.categories-page .button {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.categories-page .primary {
+    background: #1e3a5f;
+    color: white;
+}
+
+.categories-page .primary:hover {
+    background: #34577e;
+}
+
+.categories-page .edit {
+    background: #e6a23c;
+    color: white;
+}
+
+.categories-page .delete {
+    background: #dc3545;
+    color: white;
+}
+
+.categories-page .search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.categories-page .search-form input {
+    margin: 0;
+    min-width: 0;
+}
+
+.categories-page .search-form button {
+    white-space: nowrap;
+}
+
+.categories-page table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.categories-page .actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.categories-page .actions form {
+    margin: 0;
+}
+
+.categories-page .actions button {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+@media (max-width: 1000px) {
+    .categories-page .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .categories-page .panel {
+        overflow-x: auto;
+    }
+}
